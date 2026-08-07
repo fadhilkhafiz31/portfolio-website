@@ -1,0 +1,127 @@
+---
+// SecureBank architecture. Inline SVG rather than an <img> so it inherits the
+// theme tokens and stays readable in both light and dark mode.
+const stages = [
+  { x: 8, title: 'Kali Linux', sub: 'brute force' },
+  { x: 188, title: 'Caddy', sub: 'TLS reverse proxy' },
+  { x: 360, title: 'Auth app', sub: 'Python' },
+  { x: 532, title: 'MySQL + JSON', sub: 'audit log' },
+  { x: 704, title: 'Splunk', sub: '3 detections' },
+];
+---
+
+<figure class="arch">
+  <svg viewBox="0 0 860 212" role="img" aria-labelledby="arch-title arch-desc">
+    <title id="arch-title">SecureBank architecture</title>
+    <desc id="arch-desc">
+      A brute force script on Kali Linux hits a Caddy TLS reverse proxy, which fronts a Python
+      auth app on an EC2 t3.micro in ap-southeast-2. The app writes to a MySQL audit table and a
+      JSON log, which are ingested into Splunk where three detections run.
+    </desc>
+
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+        orient="auto-start-reverse">
+        <path d="M0 0 10 5 0 10z" class="arrow-head" />
+      </marker>
+    </defs>
+
+    <!-- the EC2 boundary wraps the three components that run on the instance -->
+    <text class="group-label" x="176" y="32">EC2 t3.micro · ap-southeast-2</text>
+    <rect class="group" x="176" y="42" width="508" height="114" rx="10" />
+
+    {
+      stages.map((s) => (
+        <g>
+          <rect class="box" x={s.x} y={66} width={140} height={60} rx="8" />
+          <text class="box-title" x={s.x + 70} y={91}>
+            {s.title}
+          </text>
+          <text class="box-sub" x={s.x + 70} y={109}>
+            {s.sub}
+          </text>
+        </g>
+      ))
+    }
+
+    {
+      stages.slice(0, -1).map((s) => (
+        <line class="link" x1={s.x + 146} y1={96} x2={s.x + 166} y2={96} marker-end="url(#arrow)" />
+      ))
+    }
+
+    <text class="foot" x="8" y="192">
+      CloudWatch and VPC Flow Logs correlate the same traffic at the network layer.
+    </text>
+  </svg>
+</figure>
+
+<style>
+  .arch {
+    margin: 0 0 3rem;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .group {
+    fill: none;
+    stroke: var(--border-bright);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+
+  .group-label,
+  .foot {
+    fill: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .box {
+    fill: var(--bg-raised);
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .box-title {
+    fill: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-anchor: middle;
+  }
+
+  .box-sub {
+    fill: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-anchor: middle;
+  }
+
+  .link {
+    stroke: var(--accent);
+    stroke-width: 1.4;
+  }
+
+  .arrow-head {
+    fill: var(--accent);
+  }
+
+  /* the row is too wide to shrink legibly on a phone — scroll it instead */
+  @media (max-width: 700px) {
+    .arch {
+      overflow-x: auto;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+    }
+
+    svg {
+      min-width: 620px;
+    }
+  }
+</style>

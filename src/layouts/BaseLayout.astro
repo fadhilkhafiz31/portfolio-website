@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import TopNav from '../components/TopNav.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} | ${site.role}`;
+const pageDesc = description ?? site.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="author" content={site.fullName} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- set theme before first paint so there is no flash -->
+    <script is:inline>
+      (() => {
+        let t;
+        try {
+          t = localStorage.getItem('theme');
+        } catch {}
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <TopNav />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="rail foot-inner">
+        <p class="mono dim">© {year} {site.fullName} · {site.location}</p>
+        <p class="mono">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </footer>
+
+    <style>
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 0.6rem 1rem;
+        z-index: 100;
+      }
+
+      .skip:focus {
+        left: 0;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0 2.5rem;
+      }
+
+      .foot-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .foot-inner p {
+        margin: 0;
+        font-size: 0.78rem;
+      }
+
+      @media (min-width: 640px) {
+        .foot-inner {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+    </style>
+  </body>
+</html>

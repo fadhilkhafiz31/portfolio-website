@@ -1,0 +1,73 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  trail: Crumb[];
+}
+
+const { trail } = Astro.props;
+---
+
+<nav class="crumbs mono" aria-label="Breadcrumb">
+  <ol>
+    {
+      trail.map((crumb, i) => (
+        <li>
+          {crumb.href ? (
+            <a href={crumb.href}>{crumb.label}</a>
+          ) : (
+            <span class="current" aria-current="page">
+              {crumb.label}
+            </span>
+          )}
+          {i < trail.length - 1 && (
+            <span class="sep" aria-hidden="true">
+              /
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs {
+    font-size: 0.8rem;
+    margin-bottom: var(--s5);
+  }
+
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  a {
+    color: var(--text-dim);
+  }
+
+  a:hover {
+    color: var(--accent);
+    border-bottom-color: transparent;
+  }
+
+  .current {
+    color: var(--text);
+  }
+
+  .sep {
+    color: var(--text-dim);
+    padding: 0 0.45rem;
+  }
+</style>

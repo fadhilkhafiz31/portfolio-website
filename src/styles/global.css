@@ -1,0 +1,435 @@
+/* ---------- theme ---------- */
+
+:root,
+:root[data-theme='dark'] {
+  --bg: #06080c;
+  --bg-raised: #0d1218;
+  --bg-inset: #090d13;
+  --border: #1a2330;
+  --border-bright: #2b3846;
+
+  --text: #e6edf3;
+  --text-muted: #93a4b5;
+  --text-dim: #626f7d;
+
+  --accent: #4d9fff;
+  --accent-dim: #2b7fe0;
+  --accent-soft: rgba(77, 159, 255, 0.11);
+
+  /* radial wash behind the hero */
+  --glow: radial-gradient(
+    62% 52% at 50% -8%,
+    rgba(77, 159, 255, 0.16) 0%,
+    rgba(77, 159, 255, 0.05) 42%,
+    transparent 72%
+  );
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  --cat-notes: #fbbf24;
+  --cat-notes-bg: rgba(251, 191, 36, 0.12);
+  --cat-research: #c084fc;
+  --cat-research-bg: rgba(192, 132, 252, 0.13);
+  --cat-writeups: #fb7185;
+  --cat-writeups-bg: rgba(251, 113, 133, 0.13);
+  --cat-general: #4ade9f;
+  --cat-general-bg: rgba(74, 222, 159, 0.12);
+  --cat-plain: #38bdf8;
+  --cat-plain-bg: rgba(56, 189, 248, 0.12);
+}
+
+:root[data-theme='light'] {
+  --bg: #fbfcfd;
+  --bg-raised: #ffffff;
+  --bg-inset: #f1f5f9;
+  --border: #dfe5ec;
+  --border-bright: #c3cedb;
+
+  --text: #0d1117;
+  --text-muted: #4b5764;
+  --text-dim: #7a8796;
+
+  --accent: #0b62d6;
+  --accent-dim: #084ba6;
+  --accent-soft: rgba(11, 98, 214, 0.08);
+
+  --glow: radial-gradient(
+    62% 52% at 50% -8%,
+    rgba(11, 98, 214, 0.09) 0%,
+    rgba(11, 98, 214, 0.03) 42%,
+    transparent 72%
+  );
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* darker foregrounds so chips clear 4.5:1 on the light background */
+  --cat-notes: #92600b;
+  --cat-notes-bg: rgba(146, 96, 11, 0.1);
+  --cat-research: #7028c9;
+  --cat-research-bg: rgba(112, 40, 201, 0.09);
+  --cat-writeups: #b4123f;
+  --cat-writeups-bg: rgba(180, 18, 63, 0.08);
+  --cat-general: #0d7a52;
+  --cat-general-bg: rgba(13, 122, 82, 0.09);
+  --cat-plain: #0369a1;
+  --cat-plain-bg: rgba(3, 105, 161, 0.09);
+}
+
+:root {
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+
+  /* Two widths. --page-max is the outer rail that grids and section headers
+     use. --content-max is the reading column for paragraphs, centred inside it.
+     Nothing else sets its own max-width, so edges stay aligned down the page. */
+  --page-max: 1060px;
+  --content-max: 660px;
+
+  --nav-h: 60px;
+
+  /* vertical rhythm — use these, don't invent one-off values */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 2.75rem;
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-size: 18.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+  border-bottom-color: var(--accent-dim);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 var(--s3);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: 3.5rem 0;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+@media (min-width: 800px) {
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+/* last child in a section never adds trailing space — the section padding owns it */
+.section > :last-child {
+  margin-bottom: 0;
+}
+
+/* the outer rail: grids, cards, section headers */
+.rail {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 800px) {
+  .rail {
+    padding: 0 2rem;
+  }
+}
+
+/* reading column, centred inside the rail */
+.col {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+/* centred section header, as in the reference layout */
+.head {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+.head h2 {
+  font-size: clamp(1.45rem, 3.6vw, 1.95rem);
+  margin-bottom: var(--s3);
+}
+
+.head p {
+  color: var(--text-muted);
+  max-width: 46ch;
+  margin-inline: auto;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #04070c;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent-dim);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-bright);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:hover {
+  border-bottom-width: 1px;
+}
+
+/* ---------- cards ---------- */
+
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+}
+
+/* ---------- shared bits ---------- */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 var(--s5);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: none;
+}
+
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.24rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-muted);
+  background: var(--bg-inset);
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: var(--s3) 0 0;
+}
+
+/* category / tag chips — shared by /writing and post pages */
+.chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  padding: 0.1rem 0.42rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  color: var(--cat-plain);
+  background: var(--cat-plain-bg);
+}
+
+.chip[data-cat='notes'] {
+  color: var(--cat-notes);
+  background: var(--cat-notes-bg);
+}
+.chip[data-cat='research'] {
+  color: var(--cat-research);
+  background: var(--cat-research-bg);
+}
+.chip[data-cat='writeups'] {
+  color: var(--cat-writeups);
+  background: var(--cat-writeups-bg);
+}
+.chip[data-cat='general'] {
+  color: var(--cat-general);
+  background: var(--cat-general-bg);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* ---------- prose (blog posts) ---------- */
+
+.prose {
+  max-width: none;
+}
+
+.prose h2 {
+  font-size: 1.3rem;
+  margin: 2.5rem 0 0.8rem;
+}
+
+.prose h3 {
+  font-size: 1.05rem;
+  margin: 2rem 0 0.6rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+  margin: 0 0 1rem;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.prose img {
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.prose pre {
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.prose :not(pre) > code {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  color: var(--accent);
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-bright);
+  color: var(--text-muted);
+}

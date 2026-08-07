@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  // Matches the index: drafts are routable in dev so you can preview them,
+  // but are not built for production.
+  const posts = await getCollection(
+    'writing',
+    ({ data }) => import.meta.env.DEV || !data.draft
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+};
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="section">
+    <div class="rail col">
+    <Breadcrumb
+      trail={[
+        { label: 'home', href: '/' },
+        { label: 'writing', href: '/writing' },
+        { label: post.data.title },
+      ]}
+    />
+
+    <header class="post-header">
+      <h1>{post.data.title}</h1>
+
+      <p class="meta">
+        <time class="mono dim" datetime={post.data.date.toISOString().slice(0, 10)}>
+          {fmt(post.data.date)}
+        </time>
+        <span class="chip" data-cat={post.data.category}>{post.data.category}</span>
+        {post.data.tags.map((t) => <span class="chip">{t}</span>)}
+        {post.data.draft && <span class="chip draft">draft</span>}
+      </p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-header {
+    margin-bottom: var(--s6);
+    padding-bottom: var(--s5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: clamp(1.55rem, 5vw, 2rem);
+    margin-bottom: var(--s3);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s2);
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .draft {
+    color: var(--text-dim);
+    background: var(--bg-inset);
+  }
+</style>
